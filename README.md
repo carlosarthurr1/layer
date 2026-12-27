@@ -1,30 +1,51 @@
 # Layer
 
-**Run coding agents in parallel on one codebase. Give each a private view. Bring back one tested Git branch.**
+Layer is an alternative to Git worktrees for coding agents. Give each agent a private folder without duplicating unchanged files. Layer combines their edits, runs your tests and lets you review the result on one Git branch.
 
 [Install](#install) · [Try it in a minute](#try-it-in-a-minute) · [T3 Code](docs/t3-code.md) · [How it works](#how-it-works) · [Benchmarks](RESULTS.md) · [Command guide](GUIDE.md)
 
+## Why I built Layer
+
 My Mac mini was filling up fast. At one point the internal drive was 99% full, with just 5.5 GiB free. I set T3 Code to put all new [Git worktrees](https://git-scm.com/docs/git-worktree) on an external SSD.
 
-I had more room, but I was still copying the same files over and over. Worktrees share Git history, but even an agent changing one line got a checkout of the whole project. That’s why I built Layer.
+That gave me more room, but I was still copying the same files over and over. Worktrees share Git history. Even an agent changing one line got a full checkout.
 
-Layer tracks active sessions in SQLite and stores file revisions in Git. T3 Code still opens a real folder for each agent, and the filesystem shares unchanged file data underneath. From the original project, you can run `layer status` to see where each job stands. When an agent submits a draft, Layer tries to merge it with the work that’s already passed, then runs your tests on the result. Your original checkout stays untouched.
+I liked being able to give an agent a folder, let it make a mess and carry on working in mine. But when I split one feature across ten agents, I wanted to review that feature once, without merging ten branches myself. That’s why I built Layer.
 
-In [one test on a Mac mini](RESULTS.md#native-editors-and-recovery-27-december-2026), ten agents independently updated `features.ts`. We deliberately gave them jobs that touched the same registries. Git's default merge conflicted on all 45 pairs of those edits. Layer accepted all ten in sequence and checked the combined code after each one.
+## What changes when you use Layer
+
+**Less duplication.** T3 Code still opens a real folder for each agent. The folders share unchanged data on disk. When one agent saves a file, the others keep their own versions.
+
+In [a Linux test on Btrfs](RESULTS.md#one-tracked-file-across-ten-editor-folders), I put the same 32 MiB file in ten worktrees and ten Layer folders. The worktrees used **320 MiB of extra storage for that file**. Layer shared the original until I changed 16 bytes in one folder. That cost **4 KiB**. The database, folder metadata and builds still take space.
+
+**One place to see the work.** Run `layer status` from your original project to see each agent’s task and whether it’s active, accepted or blocked. Use `layer diff search` to inspect one agent’s edits or `layer diff` to review everything accepted so far.
+
+**Tests on the combined change.** Two agents can each pass their own tests and still break the app together. Layer runs your checks on each new change combined with everything that’s already passed.
+
+## Two agents change the same line
+
+In the [runnable example](#try-it-in-a-minute), both agents start with the same Python list. One adds search and the other adds export.
+
+| Version of `routes.py` | Contents |
+| --- | --- |
+| Your checkout | `routes = ["home"]` |
+| Search agent’s draft | `routes = ["home", "search"]` |
+| Export agent’s draft | `routes = ["home", "export"]` |
+| What Layer tests when export submits second | `routes = ["home", "search", "export"]` |
+
+Git’s default merge flagged a conflict on this line. Layer recognized two distinct additions to the list and kept both. Neither agent had to redo its work.
+
+When I deliberately replaced `export` with `typo`, the test failed. Layer kept the working search route and left the failed draft with the export agent. I fixed the typo and resubmitted just that draft. The review branch had both routes. My checkout still had only `home`.
+
+## Layer or Git worktrees?
+
+**Use Layer** when the jobs belong in one pull request. You get one local commit to review. If Layer can’t resolve an overlap, it stops and leaves the draft available to fix.
+
+**Keep worktrees** for unrelated jobs that need their own branches, commit histories or pull requests. They come with Git and work on systems Layer doesn’t support. You can use both in the same repository.
 
 [![10 agents. 1 file. Download the Layer launch film](docs/media/launch.png)](https://github.com/carlosarthurr1/layer/releases/download/v0.4.0/layer.mp4)
 
 [Download the 34-second launch film (MP4)](https://github.com/carlosarthurr1/layer/releases/download/v0.4.0/layer.mp4)
-
-| | Git worktrees | Layer |
-| --- | --- | --- |
-| Starting a job | Check out another working tree | Start from the latest accepted snapshot |
-| Unchanged files | Each populated checkout has its own files | Views share backing data where supported |
-| Two agents edit the same file | Reconcile their branches in Git | Submit each draft against the latest accepted code |
-| Seeing other work | Inspect branches or coordinate separately | Read objectives, checkpoints, messages and acceptance events |
-| Finishing | Use your own integration workflow | Run your check on the combined tree and create a local branch for review |
-
-Use Layer when several agents are contributing to **one result**. Keep worktrees when you need independent long-lived branches, separate PR histories or a filesystem Layer doesn’t support. You can use both in the same repository.
 
 ## Install
 
@@ -112,10 +133,22 @@ Open **Layer · cart** and **Layer · receipt** as local projects in T3 Code. Gi
 
 ## How it works
 
-1. **Snapshot once.** Layer records the clean starting commit and a shared file snapshot. Linux terminal sessions use OverlayFS. Native editor folders use copy-on-write clones on Linux and macOS. You still see a complete directory. Unchanged data can occupy the same storage until a write.
-2. **Work in parallel.** Git stores file versions. SQLite tracks session bases, private tips, objectives, events and the accepted revision. `layer status` shows the group. `layer inbox` shows peer activity. A checkpoint records progress without publishing the draft.
-3. **Submit one change at a time.** Layer combines the private draft with the latest accepted revision and runs the check you chose. A failure leaves the accepted code in place and the draft available for another attempt. The next agent can keep working throughout.
-4. **Return to Git.** Review the diff, create a local branch, or export the files. A branch contains one verified commit based on the original project commit. [Delivery guide](docs/delivery.md)
+Layer keeps one snapshot of your clean checkout. Each agent starts a session from the latest accepted version. In T3 Code, that session looks like a normal folder with its own Git index. Native folders use copy-on-write on supported Linux and macOS filesystems. In a Linux terminal, Layer can use OverlayFS to put a private set of edits over the shared files.
+
+Git stores the file versions. **SQLite keeps track of the work.** It records which version each agent started from, what it’s trying to do, its latest checkpoint and which changes passed together. That’s why you can stay in your original directory and ask Layer about every job.
+
+| From your project root | What you can see |
+| --- | --- |
+| `layer status` | Which jobs are still in progress, accepted or blocked |
+| `layer diff search` | What the search agent changed since its starting point |
+| `layer events` | What other agents have checkpointed, submitted or sent |
+| `layer diff` | The combined change you would put on a branch |
+
+In an editor folder, run `layer checkpoint` to record a draft and `layer inbox` to read peer updates. Agents don’t see each other’s unfinished edits in their files. [How to share progress in T3](docs/t3-code.md#4-share-progress)
+
+When two agents finish together, Layer processes their submissions one at a time. If the first change passes, the second has to work with it. You decide what counts as passing when you run `layer init`. A test that only checks whether the app starts won’t catch a missing route.
+
+Once you’re happy with the diff, `layer branch` runs the check again and creates one local commit based on the original project commit. You can also export the files. [Review and delivery](docs/delivery.md)
 
 ### When two agents edit the same line
 
@@ -125,9 +158,13 @@ When the intent is ambiguous, Layer stops. You can fix the draft yourself or exp
 
 ### What we measured
 
-- **Ten agents, one TypeScript file.** All ten changes landed. Layer used nine structural merges and the combined service passed 850 requests. Git’s default merge conflicted on all 45 pairs of those original edits. The test deliberately put every writer in the same declarations. [Replay it](benchmark/ledger/README.md)
-- **Shared storage.** On Linux and macOS, ten private editor folders shared the backing data for the same 9.1 MB TypeScript compiler file. In a separate Linux test, three overlays contained three changed files totaling 13,146 bytes. Three populated worktrees contained 1,545 files totaling 100,697,592 bytes. Those are logical file sizes excluding shared state, metadata and caches. [Measurement details](RESULTS.md#warehouse)
-- **A real project replay.** Two historical changes to a 4,903-file app passed 635 checks in either submission order on Linux and macOS. The application code matched across orders. Two test scripts differed in ordering. [What we ran](RESULTS.md#release-rehearsal)
+**Ten agents editing one TypeScript file.** We gave each agent a different account operation to implement in `features.ts`. All ten had to add entries to the same registries. Git’s default merge reported a conflict for every pair of edits we tried, 45 out of 45. Layer accepted all ten changes in sequence, combining nine overlaps automatically. The result passed 850 requests. We picked a hard case on purpose. Your conflict rate will depend on the edits. [Replay the test](benchmark/ledger/README.md)
+
+**Shared dependencies.** With [dependency caching](GUIDE.md#shared-dependencies-and-builds) enabled, all ten editor folders shared the same 9.1 MB TypeScript compiler file on [Linux](evidence/ledger/linux/storage.json) and [macOS](evidence/ledger/mac/storage.json). Separately generated builds can still take space in every folder.
+
+**Two features in an existing app.** We replayed two historical changes to a 4,903-file app on Linux and macOS. Both submission orders passed 635 checks. The application code matched across orders. Two test scripts differed in ordering. [What we ran](RESULTS.md#release-rehearsal)
+
+### Limits
 
 Layer works with trusted projects and cooperative agents. It cannot isolate a shared database, port, credential or external service. Checks can miss bugs. Views, changed files, retained history and build output still take space. There is no automatic garbage collection or cross-machine sync. See [limits](GUIDE.md#boundaries) and [recovery](docs/recovery.md).
 

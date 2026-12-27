@@ -1,5 +1,28 @@
 # Layer measurements
 
+## One tracked file across ten editor folders
+
+I wanted to know what happened to a large file that none of the agents needed to edit. I put a 32 MiB file of random bytes and a small Python module in a fresh Git repository. On the same Linux machine and Btrfs filesystem, I made ten ordinary Git worktrees and opened ten Layer editor folders at that commit. Every folder got its own edit to the Python module. There were no dependency installs or builds.
+
+All twenty folders showed a full 32 MiB file. I compared the actual data blocks with the original file, since adding up file sizes would count shared data repeatedly.
+
+| Additional storage for that file across ten folders | Git worktrees | Layer editor folders |
+| --- | ---: | ---: |
+| Only the Python module changed | 320 MiB | 0 bytes |
+| One writer then overwrote the first 16 bytes of the large file in place | 320 MiB | 4 KiB |
+
+The other nine copies in each group and the original still matched byte for byte. Layer’s changed file had one new 4 KiB block and still shared the remaining 8,191 blocks. An editor that replaces the whole file can allocate far more. [Per-folder measurements after the edit](evidence/asset-blocks.txt)
+
+**Scope.** These figures count only additional data blocks for that one file. They exclude the original, Git objects, Layer’s database, other files, metadata and build output. They cannot tell you the total disk space a project will save. Native Layer folders need a filesystem that can share blocks. Git worktrees on a different setup may also benefit from deduplication.
+
+### How to check block sharing
+
+The trial used Git 2.56.0, Layer 0.4.0, Linux 7.2.15 and Btrfs. From a new disposable repository on a supported volume, create the asset with `dd if=/dev/urandom of=asset.bin bs=1M count=32` and commit it alongside `routes.py`. Use `git worktree add --detach` with ten different paths and `HEAD`. From the original checkout, initialize Layer and use `layer start` and `layer open` for ten different sessions. Change only `routes.py` in each folder first.
+
+Run `filefrag -sve -b4096` on the original asset and each editor’s asset. Confirm all files have distinct inodes and identical contents. For each group take the union of the physical block ranges, subtract the original file’s ranges and multiply the number of remaining blocks by 4,096. Run this on a single filesystem with fully allocated, uncompressed data. Skip the comparison if locations are unknown, encoded or still awaiting allocation.
+
+For the second row, overwrite the first 16 bytes in just the first disposable folder in each group with `printf 'only in task one' | dd of=asset.bin conv=notrunc`. Repeat the measurement. In our run Git had 81,920 additional blocks both times. Layer went from zero to one.
+
 ## Release rehearsal
 
 Version 0.4.0 passed 103 automated tests on Linux and an Apple silicon Mac mini. An initial macOS run correctly refused a checker that edited a tracked file but reported a different error from Linux. The revised test verifies the refusal and the contents of both saved versions. The runtime stayed the same.
