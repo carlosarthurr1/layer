@@ -43,9 +43,9 @@ When I deliberately replaced `export` with `typo`, the test failed. Layer kept t
 
 **Keep worktrees** for unrelated jobs that need their own branches, commit histories or pull requests. They come with Git and work on systems Layer doesn’t support. You can use both in the same repository.
 
-[![10 agents. 1 file. Download the Layer launch film](docs/media/launch.png)](https://github.com/carlosarthurr1/layer/releases/download/v0.4.0/layer.mp4)
+<a href="https://github.com/carlosarthurr1/layer/releases/download/v0.4.0/comparison.mp4"><img src="docs/media/worktrees-vs-layer.png" width="480" alt="Git worktrees vs Layer. Two agents add Search and Export to the same project."></a>
 
-[Download the 34-second launch film (MP4)](https://github.com/carlosarthurr1/layer/releases/download/v0.4.0/layer.mp4)
+[Download Git worktrees vs Layer (44 seconds, MP4)](https://github.com/carlosarthurr1/layer/releases/download/v0.4.0/comparison.mp4)
 
 ## Install
 
