@@ -1,0 +1,53 @@
+diff --git a/ledger.py b/ledger.py
+index 1583013..904ac57 100644
+--- a/ledger.py
++++ b/ledger.py
+@@ -107,4 +107,47 @@ class Ledger:
+         return ledger
+ 
+ 
+-HANDLERS = {}
++def hold(state, event):
++    command(event, "order", "site", "sku", "qty", "until")
++    order = label(event["order"])
++    site = label(event["site"])
++    sku = label(event["sku"])
++    remaining = positive(event["qty"])
++    until = positive(event["until"])
++    require(order not in state["holds"] and until > state["day"])
++
++    eligible = sorted(
++        (row["expiry"], lot)
++        for (location, product, lot), row in state["lots"].items()
++        if location == site and product == sku and row["expiry"] >= until
++    )
++    parts = []
++    for _, lot in eligible:
++        units = min(remaining, available(state, site, sku, lot))
++        if units > 0:
++            parts.append((lot, units))
++            remaining -= units
++        if remaining == 0:
++            break
++    require(remaining == 0)
++    state["holds"][order] = {"site": site, "sku": sku, "until": until, "parts": parts}
++
++
++def release(state, event):
++    command(event, "order", "qty")
++    order = label(event["order"])
++    remaining = positive(event["qty"])
++    require(order in state["holds"])
++    parts = state["holds"][order]["parts"]
++    while remaining:
++        require(parts)
++        lot, units = parts.pop()
++        if units > remaining:
++            parts.append((lot, units - remaining))
++            break
++        remaining -= units
++    if not parts:
++        del state["holds"][order]
++
++
++HANDLERS = {"hold": hold, "release": release}

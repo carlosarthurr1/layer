@@ -1,0 +1,18 @@
+diff --git a/receipt.py b/receipt.py
+new file mode 100644
+index 0000000..86bc7b0
+--- /dev/null
++++ b/receipt.py
+@@ -0,0 +1,12 @@
++from decimal import Decimal
++
++import pricing
++
++
++def render(lines):
++    total = pricing.subtotal(lines)
++    if isinstance(total, Decimal):
++        return f"Total ${total:.2f}"
++    dollars, cents = divmod(abs(total), 100)
++    sign = "-" if total < 0 else ""
++    return f"Total ${sign}{dollars}.{cents:02d}"

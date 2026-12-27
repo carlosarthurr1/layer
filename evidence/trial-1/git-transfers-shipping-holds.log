@@ -1,0 +1,7 @@
+496c4f6a0f3f6f9a736cfa8df7e7e5bf2f6c5ecc
+100644 1583013e28f37dfa0b940af35c0090882b8afdc9 1	ledger.py
+100644 03743ceed3779f5c55c0c1928c84fdde4bc866ae 2	ledger.py
+100644 f626f7fac980d29cdfa3ca10eb761d2b7f1c3fb8 3	ledger.py
+
+Auto-merging ledger.py
+CONFLICT (content): Merge conflict in ledger.py

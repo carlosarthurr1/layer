@@ -1,0 +1,9 @@
+99fedce84ae4f5954ff711cc91aae2be1e29e1dd
+99fedce84ae4f5954ff711cc91aae2be1e29e1dd
+dd: error writing 'bounded/filler': No space left on device
+Layer: disk I/O error
+Nothing to recover for writer. Head 99fedce84ae4f5954ff711cc91aae2be1e29e1dd
+SQLite and Git OK. Head 99fedce84ae4f5954ff711cc91aae2be1e29e1dd
+accepted bffd358dd6dab0ef97f2a0aecf31dd888790597d
+verified bffd358dd6dab0ef97f2a0aecf31dd888790597d
+Recovered checkpoint and verified accepted data after real ENOSPC

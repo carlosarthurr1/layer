@@ -1,0 +1,30 @@
+credit {"features":1,"requests":84}
+{"features":3,"requests":252}
+accepted 2bd37d3c299291f2259e907876fd8309013b27a8
+debit {"features":1,"requests":84}
+accepted 23d3d33ba92f14b18caaa3544553bb048acc55a9
+reserve {"features":1,"requests":84}
+{"features":2,"requests":168}
+accepted 3366af6d2e8fc2c38f4717604f5cb2669648fa81
+release {"features":1,"requests":84}
+{"features":4,"requests":336}
+accepted a1dadb8d65cd9e64ad1f1b61f95a4ea636f46ae0
+capture {"features":1,"requests":84}
+{"features":5,"requests":420}
+accepted 5f5329ec0b71735745a2711ff89be318d7304964
+transfer {"features":1,"requests":86}
+{"features":6,"requests":506}
+accepted 13c100b5cf3b1fec3cc7b4226fe0062fd06a5d0f
+escrow {"features":1,"requests":86}
+{"features":7,"requests":592}
+accepted 33467a04520d6f0e6b2f67a9685c00a4e1b3c50c
+payout {"features":1,"requests":86}
+{"features":8,"requests":678}
+accepted a90fe57512eeb0da7957b722afe6cf6282e2b154
+reward {"features":1,"requests":84}
+{"features":10,"requests":850}
+accepted 1ace57b611c95b86cdc50faae0111ef3081b87ad
+charge {"features":1,"requests":84}
+{"features":9,"requests":762}
+accepted 1e03c6e0e1600b36c5413b89d21211edbf1f74dc
+{'attempt': 10, 'accepted': 10, 'blocked': 0, 'structural': 9, 'git_pair_conflicts': 45, 'accepted_order': ['debit', 'reserve', 'credit', 'release', 'capture', 'transfer', 'escrow', 'payout', 'charge', 'reward'], 'verification': '{"features":10,"requests":850}', 'doctor': 'SQLite and Git OK. Head 1ace57b611c95b86cdc50faae0111ef3081b87ad', 'branch_verified': True, 'original_clean': True}

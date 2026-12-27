@@ -1,0 +1,23 @@
+{
+  "attempt": 10,
+  "accepted": 10,
+  "blocked": 0,
+  "structural": 9,
+  "git_pair_conflicts": 45,
+  "accepted_order": [
+    "credit",
+    "transfer",
+    "capture",
+    "release",
+    "charge",
+    "reward",
+    "reserve",
+    "debit",
+    "payout",
+    "escrow"
+  ],
+  "verification": "{\"features\":10,\"requests\":850}",
+  "doctor": "SQLite and Git OK. Head c4385d085c1a867d00b2c31db538acb3094c8f9b",
+  "branch_verified": true,
+  "original_clean": true
+}

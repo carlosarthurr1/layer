@@ -1,0 +1,27 @@
+diff --git a/cart.py b/cart.py
+index b822e92..8ee8ed7 100644
+--- a/cart.py
++++ b/cart.py
+@@ -2,4 +2,7 @@ from pricing import subtotal
+ 
+ 
+ def display(lines):
+-    return f"${subtotal(lines):.2f}"
++    total = subtotal(lines)
++    dollars, cents = divmod(abs(total), 100)
++    sign = "-" if total < 0 else ""
++    return f"${sign}{dollars}.{cents:02d}"
+diff --git a/pricing.py b/pricing.py
+index d8cea46..29b62cc 100644
+--- a/pricing.py
++++ b/pricing.py
+@@ -1,7 +1,5 @@
+-from decimal import Decimal
+-
+-PRICES = {"cap": Decimal("19.00"), "cable": Decimal("4.37"), "pin": Decimal("0.03")}
++PRICES = {"cap": 1900, "cable": 437, "pin": 3}
+ 
+ 
+ def subtotal(lines):
+-    return sum((PRICES[sku] * units for sku, units in lines), Decimal("0.00"))
++    return sum(PRICES[sku] * units for sku, units in lines)

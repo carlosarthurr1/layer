@@ -1,0 +1,4 @@
+Receipt 'Total $1900.00' disagrees with cart $19.00 for [('cap', 1)]
+Layer: Candidate failed its checks
+PASS ['storage'] 252 orders
+verified 556c2e9fca05935e27d00aa5b48b449cd04e7617

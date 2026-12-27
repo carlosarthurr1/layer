@@ -1,0 +1,120 @@
+{
+  "base": "7e66aa279f2ae8d467dff0ba5761d46413960832",
+  "sessions": {
+    "holds": {
+      "tip": "9d48fb5ac416452d76c2686373c8ba8934c35f66",
+      "isolated_pass": true,
+      "files": [
+        "ledger.py"
+      ],
+      "state": "accepted",
+      "upper": {
+        "files": 1,
+        "logical_bytes": 4350
+      },
+      "worktree": {
+        "files": 515,
+        "logical_bytes": 33565832
+      },
+      "unchanged_data_copied": false
+    },
+    "shipping": {
+      "tip": "7f836931eed39badfe0ceb93c9b583ec8a705d06",
+      "isolated_pass": true,
+      "files": [
+        "ledger.py"
+      ],
+      "state": "accepted",
+      "upper": {
+        "files": 1,
+        "logical_bytes": 4615
+      },
+      "worktree": {
+        "files": 515,
+        "logical_bytes": 33566097
+      },
+      "unchanged_data_copied": false
+    },
+    "transfers": {
+      "tip": "daa1a12f4f7cdf31c43476f6ee70d7ff3ff54cf3",
+      "isolated_pass": true,
+      "files": [
+        "ledger.py"
+      ],
+      "state": "accepted",
+      "upper": {
+        "files": 1,
+        "logical_bytes": 4181
+      },
+      "worktree": {
+        "files": 515,
+        "logical_bytes": 33565663
+      },
+      "unchanged_data_copied": false
+    }
+  },
+  "orders": [
+    {
+      "order": [
+        "holds",
+        "shipping",
+        "transfers"
+      ],
+      "git_clean": false,
+      "layer_pass": true
+    },
+    {
+      "order": [
+        "holds",
+        "transfers",
+        "shipping"
+      ],
+      "git_clean": false,
+      "layer_pass": true
+    },
+    {
+      "order": [
+        "shipping",
+        "holds",
+        "transfers"
+      ],
+      "git_clean": false,
+      "layer_pass": true
+    },
+    {
+      "order": [
+        "shipping",
+        "transfers",
+        "holds"
+      ],
+      "git_clean": false,
+      "layer_pass": true
+    },
+    {
+      "order": [
+        "transfers",
+        "holds",
+        "shipping"
+      ],
+      "git_clean": false,
+      "layer_pass": true
+    },
+    {
+      "order": [
+        "transfers",
+        "shipping",
+        "holds"
+      ],
+      "git_clean": false,
+      "layer_pass": true
+    }
+  ],
+  "accepted": [
+    "holds",
+    "shipping",
+    "transfers"
+  ],
+  "origin_clean": true,
+  "live_complete": true,
+  "passed": true
+}

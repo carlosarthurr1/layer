@@ -1,0 +1,1 @@
+{"parallel_writers": 12, "accepted_routes": 12, "late_readers": 12, "late_changes": 0, "storage_check": "OverlayFS upper files", "original_clean": true, "private_payload_copies": 0}

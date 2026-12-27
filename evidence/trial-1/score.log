@@ -1,0 +1,211 @@
+----------------------------------------------------------------------
+Ran 5 tests in 0.001s
+
+OK
+PASS holds balances=585 hold=36 receive=98 rejected=193 release=24 retries=183 tick=25 traces=13
+----------------------------------------------------------------------
+Ran 5 tests in 0.001s
+
+OK
+PASS holds+shipping balances=863 hold=48 receive=98 rejected=327 release=24 retries=255 return=36 ship=24 tick=25 traces=13
+----------------------------------------------------------------------
+Ran 5 tests in 0.001s
+
+OK
+PASS holds+shipping+transfers balances=1279 hold=60 receive=98 rejected=527 release=36 retries=363 return=48 ship=36 tick=37 traces=13 transfer=48
+----------------------------------------------------------------------
+Ran 5 tests in 0.001s
+
+OK
+PASS holds balances=585 hold=36 receive=98 rejected=193 release=24 retries=183 tick=25 traces=13
+----------------------------------------------------------------------
+Ran 5 tests in 0.001s
+
+OK
+PASS holds+transfers balances=929 hold=48 receive=98 rejected=393 release=36 retries=255 tick=37 traces=13 transfer=36
+----------------------------------------------------------------------
+Ran 5 tests in 0.001s
+
+OK
+PASS holds+shipping+transfers balances=1279 hold=60 receive=98 rejected=527 release=36 retries=363 return=48 ship=36 tick=37 traces=13 transfer=48
+----------------------------------------------------------------------
+Ran 5 tests in 0.001s
+
+OK
+PASS shipping balances=347 receive=2 rejected=171 retries=75 return=36 ship=24 tick=13 traces=13
+----------------------------------------------------------------------
+Ran 5 tests in 0.001s
+
+OK
+PASS holds+shipping balances=863 hold=48 receive=98 rejected=327 release=24 retries=255 return=36 ship=24 tick=25 traces=13
+----------------------------------------------------------------------
+Ran 5 tests in 0.001s
+
+OK
+PASS holds+shipping+transfers balances=1279 hold=60 receive=98 rejected=527 release=36 retries=363 return=48 ship=36 tick=37 traces=13 transfer=48
+----------------------------------------------------------------------
+Ran 5 tests in 0.001s
+
+OK
+PASS shipping balances=347 receive=2 rejected=171 retries=75 return=36 ship=24 tick=13 traces=13
+----------------------------------------------------------------------
+Ran 5 tests in 0.001s
+
+OK
+PASS shipping+transfers balances=583 receive=2 rejected=335 retries=111 return=36 ship=24 tick=13 traces=13 transfer=36
+----------------------------------------------------------------------
+Ran 5 tests in 0.001s
+
+OK
+PASS holds+shipping+transfers balances=1279 hold=60 receive=98 rejected=527 release=36 retries=363 return=48 ship=36 tick=37 traces=13 transfer=48
+----------------------------------------------------------------------
+Ran 5 tests in 0.001s
+
+OK
+PASS transfers balances=317 receive=2 rejected=213 retries=39 tick=13 traces=13 transfer=24
+----------------------------------------------------------------------
+Ran 5 tests in 0.001s
+
+OK
+PASS holds+transfers balances=929 hold=48 receive=98 rejected=393 release=36 retries=255 tick=37 traces=13 transfer=36
+----------------------------------------------------------------------
+Ran 5 tests in 0.001s
+
+OK
+PASS holds+shipping+transfers balances=1279 hold=60 receive=98 rejected=527 release=36 retries=363 return=48 ship=36 tick=37 traces=13 transfer=48
+----------------------------------------------------------------------
+Ran 5 tests in 0.001s
+
+OK
+PASS transfers balances=317 receive=2 rejected=213 retries=39 tick=13 traces=13 transfer=24
+----------------------------------------------------------------------
+Ran 5 tests in 0.001s
+
+OK
+PASS shipping+transfers balances=583 receive=2 rejected=335 retries=111 return=36 ship=24 tick=13 traces=13 transfer=36
+----------------------------------------------------------------------
+Ran 5 tests in 0.001s
+
+OK
+PASS holds+shipping+transfers balances=1279 hold=60 receive=98 rejected=527 release=36 retries=363 return=48 ship=36 tick=37 traces=13 transfer=48
+PASS holds+shipping+transfers balances=1279 hold=60 receive=98 rejected=527 release=36 retries=363 return=48 ship=36 tick=37 traces=13 transfer=48
+{
+  "base": "7e66aa279f2ae8d467dff0ba5761d46413960832",
+  "sessions": {
+    "holds": {
+      "tip": "9d48fb5ac416452d76c2686373c8ba8934c35f66",
+      "isolated_pass": true,
+      "files": [
+        "ledger.py"
+      ],
+      "state": "accepted",
+      "upper": {
+        "files": 1,
+        "logical_bytes": 4350
+      },
+      "worktree": {
+        "files": 515,
+        "logical_bytes": 33565832
+      },
+      "unchanged_data_copied": false
+    },
+    "shipping": {
+      "tip": "7f836931eed39badfe0ceb93c9b583ec8a705d06",
+      "isolated_pass": true,
+      "files": [
+        "ledger.py"
+      ],
+      "state": "accepted",
+      "upper": {
+        "files": 1,
+        "logical_bytes": 4615
+      },
+      "worktree": {
+        "files": 515,
+        "logical_bytes": 33566097
+      },
+      "unchanged_data_copied": false
+    },
+    "transfers": {
+      "tip": "daa1a12f4f7cdf31c43476f6ee70d7ff3ff54cf3",
+      "isolated_pass": true,
+      "files": [
+        "ledger.py"
+      ],
+      "state": "accepted",
+      "upper": {
+        "files": 1,
+        "logical_bytes": 4181
+      },
+      "worktree": {
+        "files": 515,
+        "logical_bytes": 33565663
+      },
+      "unchanged_data_copied": false
+    }
+  },
+  "orders": [
+    {
+      "order": [
+        "holds",
+        "shipping",
+        "transfers"
+      ],
+      "git_clean": false,
+      "layer_pass": true
+    },
+    {
+      "order": [
+        "holds",
+        "transfers",
+        "shipping"
+      ],
+      "git_clean": false,
+      "layer_pass": true
+    },
+    {
+      "order": [
+        "shipping",
+        "holds",
+        "transfers"
+      ],
+      "git_clean": false,
+      "layer_pass": true
+    },
+    {
+      "order": [
+        "shipping",
+        "transfers",
+        "holds"
+      ],
+      "git_clean": false,
+      "layer_pass": true
+    },
+    {
+      "order": [
+        "transfers",
+        "holds",
+        "shipping"
+      ],
+      "git_clean": false,
+      "layer_pass": true
+    },
+    {
+      "order": [
+        "transfers",
+        "shipping",
+        "holds"
+      ],
+      "git_clean": false,
+      "layer_pass": true
+    }
+  ],
+  "accepted": [
+    "holds",
+    "shipping",
+    "transfers"
+  ],
+  "origin_clean": true,
+  "live_complete": true,
+  "passed": true
+}

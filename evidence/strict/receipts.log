@@ -1,0 +1,7 @@
+Traceback (most recent call last):
+  File "benchmark/units/check.py", line 33, in <module>
+    invoice = receipt.render(order)
+  File ".lab/strict/tmpxdsv2w8a/out/receipt.py", line 8, in render
+    return f"Total ${sign}{dollars}.{cents:02d}"
+                                    ^^^^^^^^^^^
+ValueError: invalid format string

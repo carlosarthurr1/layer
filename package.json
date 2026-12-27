@@ -1,0 +1,9 @@
+{
+  "name": "layer-workspace",
+  "version": "0.4.0",
+  "private": true,
+  "license": "Apache-2.0",
+  "dependencies": {
+    "typescript": "5.9.3"
+  }
+}

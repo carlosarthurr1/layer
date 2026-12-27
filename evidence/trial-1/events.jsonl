@@ -1,0 +1,40 @@
+{"id": 1, "ts": 1798379596.9661698, "sender": "system", "kind": "init", "detail": {"base": "7e66aa279f2ae8d467dff0ba5761d46413960832", "files": 515}}
+{"id": 2, "ts": 1798379597.9698484, "sender": "holds", "kind": "start", "detail": {"objective": "Implement holds in ledger.py"}}
+{"id": 3, "ts": 1798379598.3083525, "sender": "holds", "kind": "ran", "detail": {"elapsed": 0.195}}
+{"id": 4, "ts": 1798379598.5286162, "sender": "shipping", "kind": "start", "detail": {"objective": "Implement shipping in ledger.py"}}
+{"id": 5, "ts": 1798379598.621923, "sender": "shipping", "kind": "delivered", "detail": {"through": 4, "count": 1}}
+{"id": 6, "ts": 1798379598.8607562, "sender": "shipping", "kind": "ran", "detail": {"elapsed": 0.19}}
+{"id": 7, "ts": 1798379599.004122, "sender": "transfers", "kind": "start", "detail": {"objective": "Implement transfers in ledger.py"}}
+{"id": 8, "ts": 1798379599.0907538, "sender": "transfers", "kind": "delivered", "detail": {"through": 7, "count": 2}}
+{"id": 9, "ts": 1798379599.3319876, "sender": "transfers", "kind": "ran", "detail": {"elapsed": 0.191}}
+{"id": 10, "ts": 1798379618.9965057, "sender": "holds", "kind": "delivered", "detail": {"through": 9, "count": 2}}
+{"id": 11, "ts": 1798379619.255484, "sender": "holds", "kind": "ran", "detail": {"elapsed": 0.209}}
+{"id": 12, "ts": 1798379626.3100078, "sender": "shipping", "kind": "delivered", "detail": {"through": 11, "count": 1}}
+{"id": 13, "ts": 1798379626.677969, "sender": "shipping", "kind": "ran", "detail": {"elapsed": 0.209}}
+{"id": 14, "ts": 1798379627.9951131, "sender": "holds", "kind": "editing", "detail": {"files": ["ledger.py"]}}
+{"id": 15, "ts": 1798379628.2032235, "sender": "holds", "kind": "checkpoint", "detail": {"tip": "9d48fb5ac416452d76c2686373c8ba8934c35f66", "files": ["ledger.py"]}}
+{"id": 16, "ts": 1798379628.2032633, "sender": "holds", "kind": "ran", "detail": {"elapsed": 0.229}}
+{"id": 17, "ts": 1798379631.8389735, "sender": "holds", "kind": "ran", "detail": {"elapsed": 0.231}}
+{"id": 18, "ts": 1798379634.5841138, "sender": "transfers", "kind": "ran", "detail": {"elapsed": 0.22}}
+{"id": 19, "ts": 1798379636.2075973, "sender": "shipping", "kind": "delivered", "detail": {"through": 18, "count": 2}}
+{"id": 20, "ts": 1798379636.2661326, "sender": "shipping", "kind": "editing", "detail": {"files": ["ledger.py"]}}
+{"id": 21, "ts": 1798379636.5124304, "sender": "shipping", "kind": "checkpoint", "detail": {"tip": "7f836931eed39badfe0ceb93c9b583ec8a705d06", "files": ["ledger.py"]}}
+{"id": 22, "ts": 1798379636.512464, "sender": "shipping", "kind": "ran", "detail": {"elapsed": 0.256}}
+{"id": 23, "ts": 1798379638.9039063, "sender": "shipping", "kind": "ran", "detail": {"elapsed": 0.23}}
+{"id": 24, "ts": 1798379642.8383875, "sender": "transfers", "kind": "delivered", "detail": {"through": 23, "count": 2}}
+{"id": 25, "ts": 1798379642.8975024, "sender": "transfers", "kind": "editing", "detail": {"files": ["ledger.py"]}}
+{"id": 26, "ts": 1798379643.0969062, "sender": "transfers", "kind": "checkpoint", "detail": {"tip": "daa1a12f4f7cdf31c43476f6ee70d7ff3ff54cf3", "files": ["ledger.py"]}}
+{"id": 27, "ts": 1798379643.0969436, "sender": "transfers", "kind": "ran", "detail": {"elapsed": 0.208}}
+{"id": 28, "ts": 1798379643.811159, "sender": "holds", "kind": "delivered", "detail": {"through": 27, "count": 4}}
+{"id": 29, "ts": 1798379644.0607429, "sender": "holds", "kind": "ran", "detail": {"elapsed": 0.199}}
+{"id": 30, "ts": 1798379645.7651322, "sender": "transfers", "kind": "ran", "detail": {"elapsed": 0.234}}
+{"id": 31, "ts": 1798379646.076827, "sender": "holds", "kind": "candidate", "detail": {"against": "7e66aa279f2ae8d467dff0ba5761d46413960832", "tip": "9d48fb5ac416452d76c2686373c8ba8934c35f66", "oid": "97f487686873b504dc232e50902557bc10cef597", "structural": []}}
+{"id": 32, "ts": 1798379647.2198956, "sender": "holds", "kind": "accepted", "detail": {"head": "97f487686873b504dc232e50902557bc10cef597", "files": ["ledger.py"]}}
+{"id": 33, "ts": 1798379651.6214526, "sender": "shipping", "kind": "delivered", "detail": {"through": 32, "count": 3}}
+{"id": 34, "ts": 1798379651.8737357, "sender": "shipping", "kind": "ran", "detail": {"elapsed": 0.2}}
+{"id": 35, "ts": 1798379655.671456, "sender": "shipping", "kind": "candidate", "detail": {"against": "97f487686873b504dc232e50902557bc10cef597", "tip": "7f836931eed39badfe0ceb93c9b583ec8a705d06", "oid": "fd7c6be6604407bc2e4b0df445d4cee66a8e28a6", "structural": ["ledger.py"]}}
+{"id": 36, "ts": 1798379657.0400963, "sender": "shipping", "kind": "accepted", "detail": {"head": "fd7c6be6604407bc2e4b0df445d4cee66a8e28a6", "files": ["ledger.py"]}}
+{"id": 37, "ts": 1798379658.214811, "sender": "transfers", "kind": "delivered", "detail": {"through": 36, "count": 2}}
+{"id": 38, "ts": 1798379658.4735882, "sender": "transfers", "kind": "ran", "detail": {"elapsed": 0.208}}
+{"id": 39, "ts": 1798379661.2855432, "sender": "transfers", "kind": "candidate", "detail": {"against": "fd7c6be6604407bc2e4b0df445d4cee66a8e28a6", "tip": "daa1a12f4f7cdf31c43476f6ee70d7ff3ff54cf3", "oid": "dafd3eb8ee29df100fa4c438381663ba145d917b", "structural": ["ledger.py"]}}
+{"id": 40, "ts": 1798379663.3536806, "sender": "transfers", "kind": "accepted", "detail": {"head": "dafd3eb8ee29df100fa4c438381663ba145d917b", "files": ["ledger.py"]}}

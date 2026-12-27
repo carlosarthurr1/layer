@@ -1,0 +1,33 @@
+{
+  "attempts": {
+    "storage": [
+      "fccf7087f7794bba82fe14e61719e27d5c24f8e3"
+    ],
+    "receipts": [
+      "1dc300442d1545d03fdd865ab2dcacadbbff8aee",
+      "16d3255b49223d8a93200c5bb6ca813aa25da33c"
+    ]
+  },
+  "base": "5217766523b6a5789138723e0ef98a81af673398",
+  "isolated": {
+    "storage": true,
+    "receipts": false
+  },
+  "final_isolated": {
+    "storage": true,
+    "receipts": true
+  },
+  "accepted": [
+    "storage",
+    "receipts"
+  ],
+  "git_clean": true,
+  "git_correct": true,
+  "verified_history": [
+    true,
+    true
+  ],
+  "blocked": 1,
+  "clean": true,
+  "passed": true
+}

@@ -1,0 +1,14 @@
+diff --git a/receipt.py b/receipt.py
+new file mode 100644
+index 0000000..a4ced1a
+--- /dev/null
++++ b/receipt.py
+@@ -0,0 +1,8 @@
++import pricing
++
++
++def render(lines):
++    total = pricing.subtotal(lines)
++    dollars, cents = divmod(abs(total), 100)
++    sign = "-" if total < 0 else ""
++    return f"Total ${sign}{dollars}.{cents:02d}"

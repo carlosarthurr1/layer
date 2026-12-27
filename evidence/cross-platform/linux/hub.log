@@ -1,0 +1,23 @@
+6c42b8831c7dcb4380166cb7ec149600aa939f0e
+verified 6c42b8831c7dcb4380166cb7ec149600aa939f0e
+6c42b8831c7dcb4380166cb7ec149600aa939f0e
+6c42b8831c7dcb4380166cb7ec149600aa939f0e
+6c42b8831c7dcb4380166cb7ec149600aa939f0e
+[Layer • peer activity, informational only]
+b start {"objective": "CSV header"}
+conflict start {"objective": "CSV header"}
+accepted 2e3c35fbef7476a156e1ebabe65d288f73ea107c
+[Layer • peer activity, informational only]
+a start {"objective": "CSV header"}
+conflict start {"objective": "CSV header"}
+a accepted {"head": "2e3c35fbef7476a156e1ebabe65d288f73ea107c", "files": ["src/lib/csv.ts"]}
+accepted c0ec07dd7786a98babb4119f0771b538898db9cf
+verified c0ec07dd7786a98babb4119f0771b538898db9cf
+[Layer • peer activity, informational only]
+a start {"objective": "CSV header"}
+b start {"objective": "CSV header"}
+a accepted {"head": "2e3c35fbef7476a156e1ebabe65d288f73ea107c", "files": ["src/lib/csv.ts"]}
+b accepted {"head": "c0ec07dd7786a98babb4119f0771b538898db9cf", "files": ["src/lib/csv.ts"]}
+Layer: Conflicting TypeScript changes in src/lib/csv.ts
+verified c0ec07dd7786a98babb4119f0771b538898db9cf
+81 files, original clean, both helpers passed, incompatible change rejected

@@ -1,0 +1,37 @@
+{
+  "seed": "37720045244c1425da14efd7e43b1d28a1cdd2e0bf4a5e9fec46045d6639fb02",
+  "accepted": [
+    "summary",
+    "dedupe"
+  ],
+  "original_clean": true,
+  "attempts": {
+    "summary": 1,
+    "dedupe": 1
+  },
+  "structural": [
+    [],
+    [
+      "src/lib/csv.ts"
+    ]
+  ],
+  "blocked": 0,
+  "orders": [
+    {
+      "first": "summary",
+      "git_clean": false,
+      "layer_pass": true,
+      "resolved": [
+        "src/lib/csv.ts"
+      ]
+    },
+    {
+      "first": "dedupe",
+      "git_clean": false,
+      "layer_pass": true,
+      "resolved": [
+        "src/lib/csv.ts"
+      ]
+    }
+  ]
+}

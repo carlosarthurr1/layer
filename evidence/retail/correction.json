@@ -1,0 +1,31 @@
+{
+  "cases": [
+    {
+      "case": "storage",
+      "passed": true,
+      "output": "PASS ['storage'] 252 orders"
+    },
+    {
+      "case": "receipt draft before sync",
+      "passed": true,
+      "output": "PASS ['receipts'] 252 orders"
+    },
+    {
+      "case": "draft plus migration",
+      "passed": false,
+      "output": "Receipt 'Total $1900.00' disagrees with cart $19.00 for [('cap', 1)]"
+    },
+    {
+      "case": "final receipt on original base",
+      "passed": false,
+      "output": "Receipt 'Total $0.19' disagrees with cart $19.00 for [('cap', 1)]"
+    },
+    {
+      "case": "final receipt plus migration",
+      "passed": true,
+      "output": "PASS ['storage', 'receipts'] 252 orders"
+    }
+  ],
+  "independence_passed": false,
+  "integrated_passed": true
+}

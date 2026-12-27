@@ -1,0 +1,30 @@
+{
+  "head": "dafd3eb8ee29df100fa4c438381663ba145d917b",
+  "base": "7e66aa279f2ae8d467dff0ba5761d46413960832",
+  "sessions": [
+    {
+      "name": "holds",
+      "objective": "Implement holds in ledger.py",
+      "base": "7e66aa279f2ae8d467dff0ba5761d46413960832",
+      "tip": "9d48fb5ac416452d76c2686373c8ba8934c35f66",
+      "state": "accepted",
+      "cursor": 29
+    },
+    {
+      "name": "shipping",
+      "objective": "Implement shipping in ledger.py",
+      "base": "7e66aa279f2ae8d467dff0ba5761d46413960832",
+      "tip": "7f836931eed39badfe0ceb93c9b583ec8a705d06",
+      "state": "accepted",
+      "cursor": 34
+    },
+    {
+      "name": "transfers",
+      "objective": "Implement transfers in ledger.py",
+      "base": "7e66aa279f2ae8d467dff0ba5761d46413960832",
+      "tip": "daa1a12f4f7cdf31c43476f6ee70d7ff3ff54cf3",
+      "state": "accepted",
+      "cursor": 38
+    }
+  ]
+}

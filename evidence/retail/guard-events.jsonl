@@ -1,0 +1,17 @@
+{"id": 1, "ts": 1798380004.3649921, "sender": "system", "kind": "init", "detail": {"base": "72d4eec6141e40f3a2c4ad9a9eb4a3b9f783396e", "files": 3}}
+{"id": 2, "ts": 1798380005.1966841, "sender": "storage", "kind": "start", "detail": {"objective": "Retail storage"}}
+{"id": 3, "ts": 1798380005.281829, "sender": "receipts", "kind": "start", "detail": {"objective": "Retail receipts"}}
+{"id": 4, "ts": 1798380005.3757162, "sender": "storage", "kind": "delivered", "detail": {"through": 3, "count": 1}}
+{"id": 5, "ts": 1798380005.4457128, "sender": "storage", "kind": "editing", "detail": {"files": ["cart.py", "pricing.py"]}}
+{"id": 6, "ts": 1798380005.544359, "sender": "storage", "kind": "checkpoint", "detail": {"tip": "1c739f38928e8f47eba2b6832b2e30a95f26ac86", "files": ["cart.py", "pricing.py"]}}
+{"id": 7, "ts": 1798380005.5443912, "sender": "storage", "kind": "ran", "detail": {"elapsed": 0.113}}
+{"id": 8, "ts": 1798380005.6900983, "sender": "receipts", "kind": "delivered", "detail": {"through": 7, "count": 1}}
+{"id": 9, "ts": 1798380005.7396464, "sender": "receipts", "kind": "editing", "detail": {"files": ["receipt.py"]}}
+{"id": 10, "ts": 1798380005.8345828, "sender": "receipts", "kind": "checkpoint", "detail": {"tip": "170a5837521ea6f8296b19cf0056c9409417bd5b", "files": ["receipt.py"]}}
+{"id": 11, "ts": 1798380005.8346157, "sender": "receipts", "kind": "ran", "detail": {"elapsed": 0.098}}
+{"id": 12, "ts": 1798380005.9731262, "sender": "storage", "kind": "attempt", "detail": {"tip": "1c739f38928e8f47eba2b6832b2e30a95f26ac86"}}
+{"id": 13, "ts": 1798380006.0055556, "sender": "storage", "kind": "candidate", "detail": {"against": "72d4eec6141e40f3a2c4ad9a9eb4a3b9f783396e", "tip": "1c739f38928e8f47eba2b6832b2e30a95f26ac86", "oid": "556c2e9fca05935e27d00aa5b48b449cd04e7617", "structural": []}}
+{"id": 14, "ts": 1798380006.145003, "sender": "storage", "kind": "accepted", "detail": {"head": "556c2e9fca05935e27d00aa5b48b449cd04e7617", "files": ["cart.py", "pricing.py"]}}
+{"id": 15, "ts": 1798380006.22158, "sender": "receipts", "kind": "attempt", "detail": {"tip": "170a5837521ea6f8296b19cf0056c9409417bd5b"}}
+{"id": 16, "ts": 1798380006.2517476, "sender": "receipts", "kind": "candidate", "detail": {"against": "556c2e9fca05935e27d00aa5b48b449cd04e7617", "tip": "170a5837521ea6f8296b19cf0056c9409417bd5b", "oid": "79ba1f782ce82c66c8bf80634d0833a47743c0b8", "structural": []}}
+{"id": 17, "ts": 1798380006.4647415, "sender": "receipts", "kind": "blocked", "detail": {"reason": "Candidate failed its checks", "against": "556c2e9fca05935e27d00aa5b48b449cd04e7617"}}

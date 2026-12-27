@@ -1,0 +1,61 @@
+diff --git a/ledger.py b/ledger.py
+index 1583013..f626f7f 100644
+--- a/ledger.py
++++ b/ledger.py
+@@ -107,4 +107,55 @@ class Ledger:
+         return ledger
+ 
+ 
+-HANDLERS = {}
++def shipping_ship(state, event):
++    command(event, "order", "shipment", "qty")
++    order = label(event["order"])
++    shipment = label(event["shipment"])
++    remaining = positive(event["qty"])
++    require(order in state["holds"] and shipment not in state["shipments"])
++    hold = state["holds"][order]
++    site, sku = hold["site"], hold["sku"]
++    picked = []
++    reserved = []
++    for lot, units in hold["parts"]:
++        take = min(remaining, units)
++        if take:
++            picked.append((lot, take))
++            state["lots"][site, sku, lot]["qty"] -= take
++            remaining -= take
++        if units > take:
++            reserved.append((lot, units - take))
++    require(remaining == 0)
++    if reserved:
++        hold["parts"] = reserved
++    else:
++        del state["holds"][order]
++    state["shipments"][shipment] = {
++        "site": site, "sku": sku, "parts": picked, "returned": 0
++    }
++
++
++def shipping_return(state, event):
++    command(event, "shipment", "qty")
++    shipment = label(event["shipment"])
++    qty = positive(event["qty"])
++    require(shipment in state["shipments"])
++    record = state["shipments"][shipment]
++    site, sku = record["site"], record["sku"]
++    skip = record["returned"]
++    remaining = qty
++    for lot, units in reversed(record["parts"]):
++        if skip >= units:
++            skip -= units
++            continue
++        restore = min(remaining, units - skip)
++        skip = 0
++        state["lots"][site, sku, lot]["qty"] += restore
++        remaining -= restore
++        if not remaining:
++            break
++    require(remaining == 0)
++    record["returned"] += qty
++
++
++HANDLERS = {"ship": shipping_ship, "return": shipping_return}

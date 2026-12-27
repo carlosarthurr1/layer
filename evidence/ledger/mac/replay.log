@@ -1,0 +1,278 @@
+PASS base balances=45 receive=2 rejected=37 retries=3 tick=1 traces=1
+verified 564f989c2a1545f13106efe88bb40be139ab9f44
+
+Frozen 564f989c2a1545f13106efe88bb40be139ab9f44
+[Layer • peer activity, informational only]
+shipping start {"objective": "Implement shipping in ledger.py"}
+transfers start {"objective": "Implement transfers in ledger.py"}
+----------------------------------------------------------------------
+Ran 5 tests in 0.001s
+
+OK
+PASS holds balances=585 hold=36 receive=98 rejected=193 release=24 retries=183 tick=25 traces=13
+accepted 77965e2119b2cf861e2fd08dd098e9012d1306d7
+[Layer • peer activity, informational only]
+transfers start {"objective": "Implement transfers in ledger.py"}
+holds editing {"files": ["ledger.py"]}
+holds checkpoint {"files": ["ledger.py"]}
+holds accepted {"head": "77965e2119b2cf861e2fd08dd098e9012d1306d7", "files": ["ledger.py"]}
+----------------------------------------------------------------------
+Ran 5 tests in 0.000s
+
+OK
+PASS holds+shipping balances=863 hold=48 receive=98 rejected=327 release=24 retries=255 return=36 ship=24 tick=25 traces=13
+accepted 5b7e58518ff776e5f2f3e15787431cb0072b5190
+[Layer • peer activity, informational only]
+holds editing {"files": ["ledger.py"]}
+holds checkpoint {"files": ["ledger.py"]}
+holds accepted {"head": "77965e2119b2cf861e2fd08dd098e9012d1306d7", "files": ["ledger.py"]}
+shipping editing {"files": ["ledger.py"]}
+shipping checkpoint {"files": ["ledger.py"]}
+shipping accepted {"head": "5b7e58518ff776e5f2f3e15787431cb0072b5190", "files": ["ledger.py"]}
+----------------------------------------------------------------------
+Ran 5 tests in 0.000s
+
+OK
+PASS holds+shipping+transfers balances=1279 hold=60 receive=98 rejected=527 release=36 retries=363 return=48 ship=36 tick=37 traces=13 transfer=48
+accepted d36f94dfb0d347b9f6b8d1b6012bd9ebff75508d
+----------------------------------------------------------------------
+Ran 5 tests in 0.000s
+
+OK
+PASS holds balances=585 hold=36 receive=98 rejected=193 release=24 retries=183 tick=25 traces=13
+----------------------------------------------------------------------
+Ran 5 tests in 0.001s
+
+OK
+PASS holds+shipping balances=863 hold=48 receive=98 rejected=327 release=24 retries=255 return=36 ship=24 tick=25 traces=13
+----------------------------------------------------------------------
+Ran 5 tests in 0.000s
+
+OK
+PASS holds+shipping+transfers balances=1279 hold=60 receive=98 rejected=527 release=36 retries=363 return=48 ship=36 tick=37 traces=13 transfer=48
+----------------------------------------------------------------------
+Ran 5 tests in 0.000s
+
+OK
+PASS holds balances=585 hold=36 receive=98 rejected=193 release=24 retries=183 tick=25 traces=13
+----------------------------------------------------------------------
+Ran 5 tests in 0.000s
+
+OK
+PASS holds+transfers balances=929 hold=48 receive=98 rejected=393 release=36 retries=255 tick=37 traces=13 transfer=36
+----------------------------------------------------------------------
+Ran 5 tests in 0.001s
+
+OK
+PASS holds+shipping+transfers balances=1279 hold=60 receive=98 rejected=527 release=36 retries=363 return=48 ship=36 tick=37 traces=13 transfer=48
+----------------------------------------------------------------------
+Ran 5 tests in 0.001s
+
+OK
+PASS shipping balances=347 receive=2 rejected=171 retries=75 return=36 ship=24 tick=13 traces=13
+----------------------------------------------------------------------
+Ran 5 tests in 0.001s
+
+OK
+PASS holds+shipping balances=863 hold=48 receive=98 rejected=327 release=24 retries=255 return=36 ship=24 tick=25 traces=13
+----------------------------------------------------------------------
+Ran 5 tests in 0.001s
+
+OK
+PASS holds+shipping+transfers balances=1279 hold=60 receive=98 rejected=527 release=36 retries=363 return=48 ship=36 tick=37 traces=13 transfer=48
+----------------------------------------------------------------------
+Ran 5 tests in 0.000s
+
+OK
+PASS shipping balances=347 receive=2 rejected=171 retries=75 return=36 ship=24 tick=13 traces=13
+----------------------------------------------------------------------
+Ran 5 tests in 0.001s
+
+OK
+PASS shipping+transfers balances=583 receive=2 rejected=335 retries=111 return=36 ship=24 tick=13 traces=13 transfer=36
+----------------------------------------------------------------------
+Ran 5 tests in 0.000s
+
+OK
+PASS holds+shipping+transfers balances=1279 hold=60 receive=98 rejected=527 release=36 retries=363 return=48 ship=36 tick=37 traces=13 transfer=48
+----------------------------------------------------------------------
+Ran 5 tests in 0.000s
+
+OK
+PASS transfers balances=317 receive=2 rejected=213 retries=39 tick=13 traces=13 transfer=24
+----------------------------------------------------------------------
+Ran 5 tests in 0.000s
+
+OK
+PASS holds+transfers balances=929 hold=48 receive=98 rejected=393 release=36 retries=255 tick=37 traces=13 transfer=36
+----------------------------------------------------------------------
+Ran 5 tests in 0.001s
+
+OK
+PASS holds+shipping+transfers balances=1279 hold=60 receive=98 rejected=527 release=36 retries=363 return=48 ship=36 tick=37 traces=13 transfer=48
+----------------------------------------------------------------------
+Ran 5 tests in 0.001s
+
+OK
+PASS transfers balances=317 receive=2 rejected=213 retries=39 tick=13 traces=13 transfer=24
+----------------------------------------------------------------------
+Ran 5 tests in 0.000s
+
+OK
+PASS shipping+transfers balances=583 receive=2 rejected=335 retries=111 return=36 ship=24 tick=13 traces=13 transfer=36
+----------------------------------------------------------------------
+Ran 5 tests in 0.000s
+
+OK
+PASS holds+shipping+transfers balances=1279 hold=60 receive=98 rejected=527 release=36 retries=363 return=48 ship=36 tick=37 traces=13 transfer=48
+PASS holds+shipping+transfers balances=1279 hold=60 receive=98 rejected=527 release=36 retries=363 return=48 ship=36 tick=37 traces=13 transfer=48
+{
+  "base": "564f989c2a1545f13106efe88bb40be139ab9f44",
+  "sessions": {
+    "holds": {
+      "tip": "239c2711e4fb97299971e1011c3e1b52d375ce06",
+      "isolated_pass": true,
+      "files": [
+        "ledger.py"
+      ],
+      "state": "accepted",
+      "upper": null,
+      "worktree": {
+        "files": 515,
+        "logical_bytes": 33565832
+      },
+      "unchanged_data_copied": false
+    },
+    "shipping": {
+      "tip": "67fae299f06488f98a058c84507bfd122bd71698",
+      "isolated_pass": true,
+      "files": [
+        "ledger.py"
+      ],
+      "state": "accepted",
+      "upper": null,
+      "worktree": {
+        "files": 515,
+        "logical_bytes": 33566097
+      },
+      "unchanged_data_copied": false
+    },
+    "transfers": {
+      "tip": "1471b776e910dcd02085806f21ec804017ebaef2",
+      "isolated_pass": true,
+      "files": [
+        "ledger.py"
+      ],
+      "state": "accepted",
+      "upper": null,
+      "worktree": {
+        "files": 515,
+        "logical_bytes": 33565663
+      },
+      "unchanged_data_copied": false
+    }
+  },
+  "orders": [
+    {
+      "order": [
+        "holds",
+        "shipping",
+        "transfers"
+      ],
+      "git_clean": false,
+      "layer_pass": true
+    },
+    {
+      "order": [
+        "holds",
+        "transfers",
+        "shipping"
+      ],
+      "git_clean": false,
+      "layer_pass": true
+    },
+    {
+      "order": [
+        "shipping",
+        "holds",
+        "transfers"
+      ],
+      "git_clean": false,
+      "layer_pass": true
+    },
+    {
+      "order": [
+        "shipping",
+        "transfers",
+        "holds"
+      ],
+      "git_clean": false,
+      "layer_pass": true
+    },
+    {
+      "order": [
+        "transfers",
+        "holds",
+        "shipping"
+      ],
+      "git_clean": false,
+      "layer_pass": true
+    },
+    {
+      "order": [
+        "transfers",
+        "shipping",
+        "holds"
+      ],
+      "git_clean": false,
+      "layer_pass": true
+    }
+  ],
+  "accepted": [
+    "holds",
+    "shipping",
+    "transfers"
+  ],
+  "origin_clean": true,
+  "live_complete": true,
+  "passed": true
+}
+d36f94dfb0d347b9f6b8d1b6012bd9ebff75508d
+[Layer • peer activity, informational only]
+holds start {"objective": "Implement holds in ledger.py"}
+shipping start {"objective": "Implement shipping in ledger.py"}
+transfers start {"objective": "Implement transfers in ledger.py"}
+holds editing {"files": ["ledger.py"]}
+holds checkpoint {"files": ["ledger.py"]}
+holds accepted {"head": "77965e2119b2cf861e2fd08dd098e9012d1306d7", "files": ["ledger.py"]}
+shipping editing {"files": ["ledger.py"]}
+shipping checkpoint {"files": ["ledger.py"]}
+shipping accepted {"head": "5b7e58518ff776e5f2f3e15787431cb0072b5190", "files": ["ledger.py"]}
+transfers editing {"files": ["ledger.py"]}
+PASS holds+shipping+transfers balances=1279 hold=60 receive=98 rejected=527 release=36 retries=363 return=48 ship=36 tick=37 traces=13 transfer=48
+[Layer • peer activity, informational only]
+transfers checkpoint {"files": ["ledger.py"]}
+transfers accepted {"head": "d36f94dfb0d347b9f6b8d1b6012bd9ebff75508d", "files": ["ledger.py"]}
+PASS [] 252 orders
+verified 5c1dcd4de14884b6004ab93f179a4bc19c58c1fc
+
+Frozen 5c1dcd4de14884b6004ab93f179a4bc19c58c1fc
+[Layer • peer activity, informational only]
+receipts start {"objective": "Retail receipts"}
+[Layer • peer activity, informational only]
+storage start {"objective": "Retail storage"}
+storage editing {"files": ["cart.py", "pricing.py"]}
+storage checkpoint {"files": ["cart.py", "pricing.py"]}
+PASS ['storage'] 252 orders
+accepted 340044a334d739518ed59dd24f58d3df4955099d
+Receipt 'Total $1900.00' disagrees with cart $19.00 for [('cap', 1)]
+PASS ['storage'] 252 orders
+verified 340044a334d739518ed59dd24f58d3df4955099d
+refreshed 340044a334d739518ed59dd24f58d3df4955099d
+[Layer • peer activity, informational only]
+storage accepted {"head": "340044a334d739518ed59dd24f58d3df4955099d", "files": ["cart.py", "pricing.py"]}
+PASS ['storage', 'receipts'] 252 orders
+accepted f534810ba0e4a9f33dd024ad4bee5a3a3fbbdd0c
+PASS ['storage', 'receipts'] 252 orders
+verified f534810ba0e4a9f33dd024ad4bee5a3a3fbbdd0c
+Replay passed

@@ -1,0 +1,29 @@
+f95530e06210bda147b76d10438fa01e181bff39
+verified f95530e06210bda147b76d10438fa01e181bff39
+f95530e06210bda147b76d10438fa01e181bff39
+f95530e06210bda147b76d10438fa01e181bff39
+f95530e06210bda147b76d10438fa01e181bff39
+[Layer • peer activity, informational only]
+b start {"objective": "CSV header"}
+conflict start {"objective": "CSV header"}
+accepted ff8d03179cd3a54884d2960992e0a3e8596b8261
+[Layer • peer activity, informational only]
+a start {"objective": "CSV header"}
+conflict start {"objective": "CSV header"}
+a editing {"files": ["src/lib/csv.ts"]}
+a checkpoint {"files": ["src/lib/csv.ts"]}
+a accepted {"head": "ff8d03179cd3a54884d2960992e0a3e8596b8261", "files": ["src/lib/csv.ts"]}
+accepted c8080059559fbb5c78529bff6d19ff318422c951
+verified c8080059559fbb5c78529bff6d19ff318422c951
+[Layer • peer activity, informational only]
+a start {"objective": "CSV header"}
+b start {"objective": "CSV header"}
+a editing {"files": ["src/lib/csv.ts"]}
+a checkpoint {"files": ["src/lib/csv.ts"]}
+a accepted {"head": "ff8d03179cd3a54884d2960992e0a3e8596b8261", "files": ["src/lib/csv.ts"]}
+b editing {"files": ["src/lib/csv.ts"]}
+b checkpoint {"files": ["src/lib/csv.ts"]}
+b accepted {"head": "c8080059559fbb5c78529bff6d19ff318422c951", "files": ["src/lib/csv.ts"]}
+Layer: Conflicting TypeScript changes in src/lib/csv.ts
+verified c8080059559fbb5c78529bff6d19ff318422c951
+81 files, original clean, both helpers passed, incompatible change rejected

@@ -1,0 +1,26 @@
+{
+  "base": "7e66aa279f2ae8d467dff0ba5761d46413960832",
+  "roles": [
+    "holds",
+    "shipping",
+    "transfers"
+  ],
+  "files": {
+    "benchmark/PROTOCOL.md": "f36a4c9f36698659ba79d28649b353693faec8602f73fd9fac3d2b13c4e1d25d",
+    "benchmark/gate.py": "7cea7ca6fe4eb26d023a2ca61ae5b9e66cc45e354c789cc514f6a25aa6256620",
+    "benchmark/trial.py": "f4f88ef524972dbfc126873a224d7b2c9d54906a594ea71d0b88ec4e5e1db622",
+    "benchmark/warehouse/README.md": "aec3e74bcc5b01e9a9e5761bf75a5524aa0a02204681512404931f36e78c8c19",
+    "benchmark/warehouse/check.py": "7f73bd5cf7e8801a76954e1206694714a7e21c48b3645296ef751341ba420f55",
+    "benchmark/warehouse/seed/SPEC.md": "73c47573c1274441f91b4c491fd685e3f402d654ed1321830afda7286f806e12",
+    "benchmark/warehouse/seed/ledger.py": "15ec8da9854e3825b3750925f75a6e1c33c76874012494983ac20d009be72006",
+    "benchmark/warehouse/seed/test_ledger.py": "8bf79dea025c76889a9f430a556a770b21bc8a6ee33346c5842a59a0d7227e81",
+    "layer/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "layer/__main__.py": "c17c9c3f87fd801cd86dadeb2bd5c87ad5f3edd00eb7c94ce1de5ea1f7ccd32b",
+    "layer/combine.py": "808f5309ac6b98987ba883054e33bb4ee707a8b44d1f86cec90dee6085d337d5",
+    "layer/integrate.py": "4f108c7068afe11f2ca402b80d9dd5aa713155b55c5859402263be065113c9c1",
+    "layer/store.py": "ba3786841992ef6b627117c4e9f1b65d8bf54bf008c708e60f36919a4bb58f90",
+    "layer/view.py": "1c499ba5ca4c81805eb6c7aded9410bb5e48bf3ed6a910f5c76f0451c6eab0e1",
+    "bin/layer": "4aea5086134d60a027f451b5d868818c8c83a2ec4179e2c6371cdf52a52b6d1b"
+  },
+  "seconds": 3.389806277991738
+}

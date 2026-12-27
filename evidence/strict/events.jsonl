@@ -1,0 +1,39 @@
+{"id": 1, "ts": 1798380303.7493167, "sender": "system", "kind": "init", "detail": {"base": "5217766523b6a5789138723e0ef98a81af673398", "files": 3, "independent": true}}
+{"id": 2, "ts": 1798380304.1923192, "sender": "storage", "kind": "start", "detail": {"objective": "Retail storage"}}
+{"id": 3, "ts": 1798380304.3165934, "sender": "receipts", "kind": "start", "detail": {"objective": "Retail receipts"}}
+{"id": 4, "ts": 1798380322.072548, "sender": "storage", "kind": "delivered", "detail": {"through": 3, "count": 1}}
+{"id": 5, "ts": 1798380322.2378151, "sender": "storage", "kind": "ran", "detail": {"elapsed": 0.105}}
+{"id": 6, "ts": 1798380326.8234394, "sender": "storage", "kind": "editing", "detail": {"files": ["pricing.py"]}}
+{"id": 7, "ts": 1798380326.8443007, "sender": "storage", "kind": "editing", "detail": {"files": ["cart.py"]}}
+{"id": 8, "ts": 1798380326.9437869, "sender": "storage", "kind": "checkpoint", "detail": {"tip": "fccf7087f7794bba82fe14e61719e27d5c24f8e3", "files": ["cart.py", "pricing.py"]}}
+{"id": 9, "ts": 1798380326.9438214, "sender": "storage", "kind": "ran", "detail": {"elapsed": 0.137}}
+{"id": 10, "ts": 1798380328.8895872, "sender": "receipts", "kind": "delivered", "detail": {"through": 9, "count": 1}}
+{"id": 11, "ts": 1798380329.039489, "sender": "receipts", "kind": "ran", "detail": {"elapsed": 0.09}}
+{"id": 12, "ts": 1798380331.7650867, "sender": "receipts", "kind": "ran", "detail": {"elapsed": 0.12}}
+{"id": 13, "ts": 1798380332.337892, "sender": "storage", "kind": "ran", "detail": {"elapsed": 0.13}}
+{"id": 14, "ts": 1798380332.7385144, "sender": "storage", "kind": "ran", "detail": {"elapsed": 0.1}}
+{"id": 15, "ts": 1798380334.8229802, "sender": "storage", "kind": "attempt", "detail": {"tip": "fccf7087f7794bba82fe14e61719e27d5c24f8e3"}}
+{"id": 16, "ts": 1798380334.8599598, "sender": "storage", "kind": "candidate", "detail": {"against": "5217766523b6a5789138723e0ef98a81af673398", "tip": "fccf7087f7794bba82fe14e61719e27d5c24f8e3", "oid": "7a4ab05ccef6b00d5a61567b11d7761c8041c630", "structural": []}}
+{"id": 17, "ts": 1798380335.0894706, "sender": "storage", "kind": "accepted", "detail": {"head": "7a4ab05ccef6b00d5a61567b11d7761c8041c630", "files": ["cart.py", "pricing.py"]}}
+{"id": 18, "ts": 1798380335.262659, "sender": "receipts", "kind": "delivered", "detail": {"through": 17, "count": 1}}
+{"id": 19, "ts": 1798380335.3374648, "sender": "receipts", "kind": "editing", "detail": {"files": ["receipt.py"]}}
+{"id": 20, "ts": 1798380335.4374216, "sender": "receipts", "kind": "checkpoint", "detail": {"tip": "a3df63f7b180767e0dd64f5c7b93790750925217", "files": ["receipt.py"]}}
+{"id": 21, "ts": 1798380335.4374557, "sender": "receipts", "kind": "ran", "detail": {"elapsed": 0.116}}
+{"id": 22, "ts": 1798380339.185692, "sender": "receipts", "kind": "sync", "detail": {"view": "refresh-7a4ab05ccef6b00d5a61567b11d7761c8041c630", "previous": "a3df63f7b180767e0dd64f5c7b93790750925217", "tip": "2644977ac3908eb3c793f713ecc91295366d85a0", "base": "7a4ab05ccef6b00d5a61567b11d7761c8041c630"}}
+{"id": 23, "ts": 1798380342.9518929, "sender": "receipts", "kind": "editing", "detail": {"files": ["receipt.py"]}}
+{"id": 24, "ts": 1798380343.0668216, "sender": "receipts", "kind": "checkpoint", "detail": {"tip": "1dc300442d1545d03fdd865ab2dcacadbbff8aee", "files": ["receipt.py"]}}
+{"id": 25, "ts": 1798380343.0668528, "sender": "receipts", "kind": "ran", "detail": {"elapsed": 0.131}}
+{"id": 26, "ts": 1798380343.3720713, "sender": "receipts", "kind": "ran", "detail": {"elapsed": 0.127}}
+{"id": 27, "ts": 1798380347.246365, "sender": "receipts", "kind": "ran", "detail": {"elapsed": 0.099}}
+{"id": 28, "ts": 1798380350.0081818, "sender": "receipts", "kind": "attempt", "detail": {"tip": "1dc300442d1545d03fdd865ab2dcacadbbff8aee"}}
+{"id": 29, "ts": 1798380350.1937027, "sender": "receipts", "kind": "blocked", "detail": {"reason": "Independent check failed against the original project without peer changes: Candidate failed its checks", "against": "7a4ab05ccef6b00d5a61567b11d7761c8041c630"}}
+{"id": 30, "ts": 1798380357.5810397, "sender": "receipts", "kind": "editing", "detail": {"files": ["receipt.py"]}}
+{"id": 31, "ts": 1798380357.6815817, "sender": "receipts", "kind": "checkpoint", "detail": {"tip": "16d3255b49223d8a93200c5bb6ca813aa25da33c", "files": ["receipt.py"]}}
+{"id": 32, "ts": 1798380357.6816115, "sender": "receipts", "kind": "ran", "detail": {"elapsed": 0.117}}
+{"id": 33, "ts": 1798380357.9989853, "sender": "receipts", "kind": "ran", "detail": {"elapsed": 0.128}}
+{"id": 34, "ts": 1798380358.3035398, "sender": "receipts", "kind": "ran", "detail": {"elapsed": 0.099}}
+{"id": 35, "ts": 1798380362.6241274, "sender": "receipts", "kind": "ran", "detail": {"elapsed": 0.163}}
+{"id": 36, "ts": 1798380364.7679555, "sender": "receipts", "kind": "attempt", "detail": {"tip": "16d3255b49223d8a93200c5bb6ca813aa25da33c"}}
+{"id": 37, "ts": 1798380364.964847, "sender": "receipts", "kind": "independent-pass", "detail": {"against": "5217766523b6a5789138723e0ef98a81af673398", "tip": "16d3255b49223d8a93200c5bb6ca813aa25da33c"}}
+{"id": 38, "ts": 1798380364.9816835, "sender": "receipts", "kind": "candidate", "detail": {"against": "7a4ab05ccef6b00d5a61567b11d7761c8041c630", "tip": "16d3255b49223d8a93200c5bb6ca813aa25da33c", "oid": "a61292d761cc00fcd51caeb75f0a14018ed4bb8a", "structural": []}}
+{"id": 39, "ts": 1798380365.1023104, "sender": "receipts", "kind": "accepted", "detail": {"head": "a61292d761cc00fcd51caeb75f0a14018ed4bb8a", "files": ["receipt.py"]}}

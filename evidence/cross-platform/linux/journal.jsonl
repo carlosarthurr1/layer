@@ -1,0 +1,21 @@
+{"id": 1, "ts": 1798381913.336321, "sender": "system", "kind": "init", "detail": {"base": "89d440ec7c6a55197b802ab307e4c313f2988c4d", "files": 1, "independent": true}}
+{"id": 2, "ts": 1798381914.4835598, "sender": "summary", "kind": "start", "detail": {"objective": "Add CSV summary"}}
+{"id": 3, "ts": 1798381914.5754306, "sender": "dedupe", "kind": "start", "detail": {"objective": "Add CSV dedupe"}}
+{"id": 4, "ts": 1798381980.4327252, "sender": "summary", "kind": "delivered", "detail": {"through": 3, "count": 1}}
+{"id": 5, "ts": 1798381980.5980446, "sender": "summary", "kind": "ran", "detail": {"elapsed": 0.101}}
+{"id": 6, "ts": 1798381985.7425978, "sender": "summary", "kind": "editing", "detail": {"files": ["src/lib/csv.ts"]}}
+{"id": 7, "ts": 1798381985.8569567, "sender": "summary", "kind": "checkpoint", "detail": {"tip": "63b6aa150fb3cde105c1771d55c0afb9f1a85598", "files": ["src/lib/csv.ts"]}}
+{"id": 8, "ts": 1798381985.8569894, "sender": "summary", "kind": "ran", "detail": {"elapsed": 0.117}}
+{"id": 9, "ts": 1798381987.8506286, "sender": "dedupe", "kind": "delivered", "detail": {"through": 8, "count": 1}}
+{"id": 10, "ts": 1798381988.008546, "sender": "dedupe", "kind": "ran", "detail": {"elapsed": 0.097}}
+{"id": 11, "ts": 1798381991.3722336, "sender": "summary", "kind": "ran", "detail": {"elapsed": 0.118}}
+{"id": 12, "ts": 1798381992.059705, "sender": "dedupe", "kind": "editing", "detail": {"files": ["src/lib/csv.ts"]}}
+{"id": 13, "ts": 1798381992.159123, "sender": "dedupe", "kind": "checkpoint", "detail": {"tip": "c95ffc786fd700d69868f05be3cc19308c636283", "files": ["src/lib/csv.ts"]}}
+{"id": 14, "ts": 1798381992.1591513, "sender": "dedupe", "kind": "ran", "detail": {"elapsed": 0.102}}
+{"id": 15, "ts": 1798381993.9043636, "sender": "summary", "kind": "attempt", "detail": {"tip": "63b6aa150fb3cde105c1771d55c0afb9f1a85598"}}
+{"id": 16, "ts": 1798381994.141874, "sender": "summary", "kind": "candidate", "detail": {"against": "89d440ec7c6a55197b802ab307e4c313f2988c4d", "tip": "63b6aa150fb3cde105c1771d55c0afb9f1a85598", "oid": "520bebf5b787d517c75a9e1d98e841b697a4b742", "structural": []}}
+{"id": 17, "ts": 1798381994.8682685, "sender": "summary", "kind": "accepted", "detail": {"head": "520bebf5b787d517c75a9e1d98e841b697a4b742", "files": ["src/lib/csv.ts"]}}
+{"id": 18, "ts": 1798381994.8746698, "sender": "dedupe", "kind": "attempt", "detail": {"tip": "c95ffc786fd700d69868f05be3cc19308c636283"}}
+{"id": 19, "ts": 1798381995.5101745, "sender": "dedupe", "kind": "independent-pass", "detail": {"against": "89d440ec7c6a55197b802ab307e4c313f2988c4d", "tip": "c95ffc786fd700d69868f05be3cc19308c636283"}}
+{"id": 20, "ts": 1798381995.7507727, "sender": "dedupe", "kind": "candidate", "detail": {"against": "520bebf5b787d517c75a9e1d98e841b697a4b742", "tip": "c95ffc786fd700d69868f05be3cc19308c636283", "oid": "4461a172f496768eafc5cafb7f43987d08667fc3", "structural": ["src/lib/csv.ts"]}}
+{"id": 21, "ts": 1798381996.437046, "sender": "dedupe", "kind": "accepted", "detail": {"head": "4461a172f496768eafc5cafb7f43987d08667fc3", "files": ["src/lib/csv.ts"]}}

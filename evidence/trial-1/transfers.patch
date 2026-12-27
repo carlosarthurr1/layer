@@ -1,0 +1,44 @@
+diff --git a/ledger.py b/ledger.py
+index 1583013..03743ce 100644
+--- a/ledger.py
++++ b/ledger.py
+@@ -107,4 +107,38 @@ class Ledger:
+         return ledger
+ 
+ 
+-HANDLERS = {}
++def transfer(state, event):
++    command(event, "moves")
++    moves = event["moves"]
++    require(type(moves) is list and moves)
++    lots = state["lots"]
++    outbound = {}
++    incoming = {}
++    for move in moves:
++        fields(move, "src", "dst", "sku", "lot", "qty")
++        src, dst, sku, lot = (label(move[k]) for k in ("src", "dst", "sku", "lot"))
++        require(src != dst)
++        qty = positive(move["qty"])
++        source = (src, sku, lot)
++        destination = (dst, sku, lot)
++        require(source in lots)
++        outbound[source] = outbound.get(source, 0) + qty
++        expiry = lots[source]["expiry"]
++        if destination in lots:
++            require(lots[destination]["expiry"] == expiry)
++        row = incoming.setdefault(destination, {"expiry": expiry, "qty": 0})
++        require(row["expiry"] == expiry)
++        row["qty"] += qty
++
++    for source, qty in outbound.items():
++        require(qty <= available(state, *source))
++    for source, qty in outbound.items():
++        lots[source]["qty"] -= qty
++    for destination, row in incoming.items():
++        if destination in lots:
++            lots[destination]["qty"] += row["qty"]
++        else:
++            lots[destination] = row
++
++
++HANDLERS = {"transfer": transfer}
