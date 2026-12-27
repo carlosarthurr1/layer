@@ -4,7 +4,9 @@
 
 [Install](#install) · [Try it in a minute](#try-it-in-a-minute) · [T3 Code](docs/t3-code.md) · [How it works](#how-it-works) · [Benchmarks](RESULTS.md) · [Command guide](GUIDE.md)
 
-I built Layer because I got tired of checking out the same code over and over just to give each agent a folder. [Git worktrees](https://git-scm.com/docs/git-worktree) share the history, but each one still gets its own set of files. That’s handy when you’re juggling two branches. It gets annoying fast when you’re keeping track of ten agents.
+My Mac mini was filling up fast. At one point the internal drive was 99% full, with just 5.5 GiB free. I set T3 Code to put all new [Git worktrees](https://git-scm.com/docs/git-worktree) on an external SSD.
+
+I had more room, but I was still copying the same files over and over. Worktrees share Git history, but even an agent changing one line got a checkout of the whole project. That’s why I built Layer.
 
 Layer tracks active sessions in SQLite and stores file revisions in Git. T3 Code still opens a real folder for each agent, and the filesystem shares unchanged file data underneath. From the original project, you can run `layer status` to see where each job stands. When an agent submits a draft, Layer tries to merge it with the work that’s already passed, then runs your tests on the result. Your original checkout stays untouched.
 
