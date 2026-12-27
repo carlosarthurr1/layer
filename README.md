@@ -4,17 +4,11 @@
 
 [Install](#install) · [Try it in a minute](#try-it-in-a-minute) · [T3 Code](docs/t3-code.md) · [How it works](#how-it-works) · [Benchmarks](RESULTS.md) · [Command guide](GUIDE.md)
 
-## Why replace worktrees for agents?
+I built Layer because I got tired of checking out the same code over and over just to give each agent a folder. [Git worktrees](https://git-scm.com/docs/git-worktree) share the history, but each one still gets its own set of files. That’s handy when you’re juggling two branches. It gets annoying fast when you’re keeping track of ten agents.
 
-Imagine you’re halfway through a feature when a hotfix comes in. A [Git worktree](https://git-scm.com/docs/git-worktree) gives you a second folder where you can fix the bug without disturbing the first. That’s a great fit for a human switching tasks.
+Layer tracks active sessions in SQLite and stores file revisions in Git. T3 Code still opens a real folder for each agent, and the filesystem shares unchanged file data underneath. From the original project, you can run `layer status` to see where each job stands. When an agent submits a draft, Layer tries to merge it with the work that’s already passed, then runs your tests on the result. Your original checkout stays untouched.
 
-Now give ten agents ten jobs before you finish your coffee. Git already shares history, but you still have ten checkouts to set up, ten places to look for progress, and ten changes to reconcile. Three agents may have added a line to the same registry. Each passes its own tests. What happens when you put them together?
-
-Layer treats that as a database problem. Think of each agent’s work as a draft transaction. The agent sees ordinary files. Layer remembers which version it started from, what it changed and which changes have already passed. When an agent finishes, Layer tests the proposed combination before moving the shared revision forward.
-
-**The unit of work is a session.** A folder is one way to open it. You can give T3 Code a real folder, use a temporary terminal view, or inspect all the sessions from one place. Your original checkout stays where you left it.
-
-## What changes in practice?
+In [one test on a Mac mini](RESULTS.md#native-editors-and-recovery-27-december-2026), ten agents independently updated `features.ts`. We deliberately gave them jobs that touched the same registries. Git's default merge conflicted on all 45 pairs of those edits. Layer accepted all ten in sequence and checked the combined code after each one.
 
 | | Git worktrees | Layer |
 | --- | --- | --- |
