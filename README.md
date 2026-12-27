@@ -12,6 +12,10 @@ Layer tracks active sessions in SQLite and stores file revisions in Git. T3 Code
 
 In [one test on a Mac mini](RESULTS.md#native-editors-and-recovery-27-december-2026), ten agents independently updated `features.ts`. We deliberately gave them jobs that touched the same registries. Git's default merge conflicted on all 45 pairs of those edits. Layer accepted all ten in sequence and checked the combined code after each one.
 
+[![10 agents. 1 file. Download the Layer launch film](docs/media/launch.png)](https://github.com/carlosarthurr1/layer/releases/download/v0.4.0/layer.mp4)
+
+[Download the 34-second launch film (MP4)](https://github.com/carlosarthurr1/layer/releases/download/v0.4.0/layer.mp4)
+
 | | Git worktrees | Layer |
 | --- | --- | --- |
 | Starting a job | Check out another working tree | Start from the latest accepted snapshot |
